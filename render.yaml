@@ -9,7 +9,7 @@ databases:
     ipAllowList: []
 services:
   - type: web
-    name: shortcode-staging-web
+    name: shortcode-staging
     region: oregon
     runtime: node
     plan: 0.5c-512mb
