@@ -27,6 +27,22 @@ Separate files give us explicit preview boundaries at the cost of
 maintaining shared settings twice. We have not tested whether a single
 Blueprint could meet the same requirement. See [opportunity 001](opportunities/001-preview-environment-scope.md).
 
+## Render Blueprint provisioning
+
+**Preliminary interface review, 2026-12-19.** Both Shortcode Blueprints
+passed [validation](setup.md). In Render CLI v2.36.0, `render blueprints
+--help` listed only `validate`. The [public API specification](https://api-docs.render.com/openapi/render-public-api-1.json)
+and [Python SDK at the reviewed revision](https://github.com/render-oss/sdk/tree/a0d8b7980271a88a9c979fda7acad4f534b6be7d/python/render/public_api/api/blueprints)
+also exposed listing, retrieval, updates, disconnection and sync history.
+We found no published operation to create a Blueprint from a repository
+or approve its first sync in those interfaces.
+
+Render's [setup guide](https://render.com/docs/infrastructure-as-code)
+directs the operator to review changes and deploy in the Dashboard.
+[Experiment 001](https://github.com/swinton/shortcode/issues/12) includes
+that handoff. Its effect on operator time and agent independence remains
+unmeasured. See [opportunity 002](opportunities/002-programmatic-blueprint-lifecycle.md).
+
 ## Recording findings
 
 For each conclusion, link the supporting [experiment records](experiments/) or reviewed sources,

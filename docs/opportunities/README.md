@@ -7,6 +7,7 @@ for changes to Shortcode and investigations with a concrete next step.
 | Opportunity | Platform | Status |
 | --- | --- | --- |
 | [001 — Choose which environment a Blueprint previews](001-preview-environment-scope.md) | Render | Preliminary |
+| [002 — Programmatic Blueprint lifecycle management](002-programmatic-blueprint-lifecycle.md) | Render | Preliminary |
 
 Copy the [template](template.md) to `NNN-short-title.md` using the next
 available number and add a row here. Keep the number stable. Follow the
