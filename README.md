@@ -1,7 +1,13 @@
 # Shortcode
 
-Shortcode issues opaque IDs that are unique within a namespace. It serves
-as a small stateful application for testing multi-service releases on Render.
+Shortcode issues opaque IDs that are unique within a namespace. We use it
+to test whether humans and agents can release a stateful, multi-service
+application repeatedly without interrupting users.
+
+The [application release thesis](THESIS.md) explains what we're testing
+and how we'll measure success. Render is the first platform we're evaluating.
+See the [experiment template](docs/experiments/template.md) and
+[findings](docs/findings.md) for how we record and interpret evidence.
 
 ## Architecture
 

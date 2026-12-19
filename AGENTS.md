@@ -1,3 +1,8 @@
+Read the [application release thesis](THESIS.md) before planning experiments.
+Use the [experiment template](docs/experiments/template.md) for each run.
+Keep local and hosted evidence distinct. Link [findings](docs/findings.md)
+to the records that support them.
+
 Aim for working local v1 within 40 minutes and initial setup within two hours.
 Use native Render and GitHub operations. Record friction. Do not build deployment orchestration.
 Use the pinned Node version, npm ci and DATABASE_URL pointing at disposable local Postgres.
