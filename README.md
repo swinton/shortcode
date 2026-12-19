@@ -36,9 +36,16 @@ refill sequence, database schema and Render environment boundaries.
 The [local test results](docs/release.md#local-evidence-2026-12-19) cover
 the application. Hosted deployment and preview behavior remain unverified.
 
+## Continuous integration
+
+On pull requests targeting `main` and pushes to `main`, [CI](.github/workflows/ci.yml)
+runs the **PostgreSQL integration** check against a disposable PostgreSQL 17
+database. A failed test fails the check. CI has no deployment steps.
+To reproduce it locally, follow the [local lab](#local-lab) through `npm test`.
+
 ## Local lab
 
-Use Node 26.13.0 and Docker. Run from the repo root.
+Use the Node version in [.node-version](.node-version) and Docker. Run from the repo root.
 
 ```sh
 docker run -d --name shortcode -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=local postgres:17
