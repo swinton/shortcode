@@ -2,7 +2,7 @@
 
 The [application release thesis](../THESIS.md) asks whether humans and
 agents can repeatedly release a stateful application without interruption.
-No hosted release findings have been established yet.
+Initial provisioning evidence covers staging only.
 
 ## Local baseline
 
@@ -42,6 +42,20 @@ directs the operator to review changes and deploy in the Dashboard.
 [Experiment 001](https://github.com/swinton/shortcode/issues/12) includes
 that handoff. Its effect on operator time and agent independence remains
 unmeasured. See [opportunity 002](opportunities/002-programmatic-blueprint-lifecycle.md).
+
+## Render sync and service status
+
+In [Experiment 001 on Render staging](experiments/2026-12-19-render-staging.md),
+the first sync was still running about 41 minutes after the web deploy
+finished. The Dashboard identified web service creation as the pending step. Independently, the application
+issued codes and replenished inventory. Sync status alone could not
+tell the operator whether the application was usable. Application checks
+alone could not confirm completion of all provisioning work.
+
+We have no evidence that the controller missed an event or stopped
+observing resources. The diagnostic gap is that we could not tell what
+the operation was waiting for. [Opportunity 003](opportunities/003-blueprint-sync-status.md)
+addresses that gap even if this proves to be an isolated anomaly.
 
 ## Recording findings
 

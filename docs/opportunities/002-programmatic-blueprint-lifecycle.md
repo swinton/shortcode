@@ -4,7 +4,7 @@
 | --- | --- |
 | Platform and category | Render · Infrastructure provisioning |
 | Status | Preliminary |
-| Confidence and rationale | Medium. We reviewed the published interfaces. We have yet to measure a hosted provisioning run. |
+| Confidence and rationale | Medium. We reviewed the published interfaces. The staging run has no programmatic comparison yet. |
 | Related thesis goal | [Make the release workflow equally accessible to humans and agents](../../THESIS.md#hypothesis) |
 
 ## Problem and developer impact
@@ -48,4 +48,4 @@ and report failures without switching tools or duplicating the Blueprint.
 
 The [provisioning finding](../findings.md#render-blueprint-provisioning)
 records the CLI, API and SDK review. [Experiment 001](https://github.com/swinton/shortcode/issues/12)
-is the planned Dashboard baseline. A programmatic comparison remains open.
+has [initial Dashboard observations](../experiments/2026-12-19-render-staging.md). A programmatic comparison remains open.
