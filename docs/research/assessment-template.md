@@ -16,6 +16,11 @@ Use **Unknown** for any dimension without enough evidence. Missing docs,
 permissions or time alone cannot support None or Poor. Rate the specified
 scenario and version. Keep a known limitation separate from a prediction.
 
+Name the decision being rated. Separate steps the platform enforces from
+steps a person or agent must coordinate. Record scenario branches that do
+not apply in prose. Do not penalize a platform for an inapplicable branch
+or award credit for behavior the scenario cannot test.
+
 Label each claim **Documented** (official reference), **Observed** (direct
 inspection or linked run, with scope) or **Predicted** (untested inference).
 For each rating, give confidence in the evidence for that dimension. **High** means direct,
@@ -28,7 +33,8 @@ evidence. Predictions alone leave the rating Unknown.
 - Capability issue, related feature if any, question and decision at stake
 - Platform, version, scope, date, investigator, elapsed time, assessed or inconclusive
 - [North Star dimensions](../../THESIS.md#measures-of-success) and expected impact
-- Native path, prerequisites, access limits and blockers
+- Native path, who enforces each gate, prerequisites, access limits and blockers
+- Scope limits, including inapplicable branches and unresolved capabilities
 
 | Dimension | Rating | Confidence and reason | Evidence type, dated source link and claim |
 | --- | --- | --- | --- |
@@ -39,4 +45,6 @@ evidence. Predictions alone leave the rating Unknown.
 
 - Observed friction, predicted friction and competing explanations
 - Unresolved questions and smallest discriminating test, including approvals
+- For calibration, independent ratings, differences in scope or evidence,
+  and reasons for the final ratings
 - [Priority rationale](slow-lane.md#selection) and link to any later experiment

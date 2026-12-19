@@ -12,7 +12,7 @@ Keep inconclusive records visible. Do not average ordinal ratings.
 
 | Capability | Achievability | Simplicity | Agent operability | Safety | Assessment |
 | --- | --- | --- | --- | --- | --- |
-| [#38](https://github.com/swinton/shortcode/issues/38) Sequential and parallel deployment (pilot) | — | — | — | — | — |
+| [#38](https://github.com/swinton/shortcode/issues/38) Sequential and parallel deployment (pilot) | Partial | Partial | Partial | Partial | [#25 case · Medium confidence throughout](assessments/2026-12-19-38.md) |
 | [#39](https://github.com/swinton/shortcode/issues/39) Independent migrations | — | — | — | — | — |
 | [#40](https://github.com/swinton/shortcode/issues/40) Readiness and promotion gates | — | — | — | — | — |
 | [#41](https://github.com/swinton/shortcode/issues/41) Selective deployment | — | — | — | — | — |
