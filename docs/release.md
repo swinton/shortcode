@@ -4,6 +4,8 @@ Use [setup](setup.md) first. Require approval for costs, publication,
 merge and production writes. Use a single operator and freeze unrelated
 deploys, config syncs and traffic. Stop at the first failed or unknown
 gate. Keep the baseline on main and use short-lived PR branches only.
+Repeat the [workspace check](setup.md#workspace-check) before every Render
+change, including recovery actions. Use only verified service IDs.
 
 ## 1. Preview a UI change
 

@@ -4,6 +4,31 @@ Both files passed Render CLI v2.36.0 validation (valid true, three services
 and one database each) and the published JSON schema on Dec 19, 2026.
 No paid provisioning, preview, cleanup or hosted behavior verified.
 
+## Workspace check
+
+Use `tea-dbk49gs9v7es73blmdfg` for Shortcode. Before **each Render
+change**, including syncs, deploys, rollbacks and cleanup, run:
+
+```sh
+render workspace current -o json
+render services --include-previews -o json
+```
+
+Require the first result's `id` to equal `tea-dbk49gs9v7es73blmdfg`.
+Match existing target IDs against the workspace inventory and verify
+the Shortcode project and environment. For new resources, check the
+destination and proposed names. In Dashboard, independently confirm the
+selected workspace ID and target before applying changes. Stop on a
+mismatch, failed lookup or uncertain ownership. Never rely on a name alone.
+
+To deliberately select the intended workspace, run
+`render workspace set tea-dbk49gs9v7es73blmdfg`, then repeat both checks.
+For an isolated CLI session, optionally set
+`export RENDER_CLI_CONFIG_DIR="$HOME/.render-shortcode"` before login
+and selection. This [separates saved CLI state](https://render.com/docs/cli-reference)
+from other projects. It does not restrict credential permissions or prevent
+workspace switches. Passing this check grants no spending approval.
+
 ## Cost gate
 
 Confirm workspace, GitHub installation access to swinton/shortcode, billing
@@ -21,13 +46,12 @@ For opt-in set staging previews.generation to manual and put
 
 ## First sync
 
-1. Publish this baseline on main. Run the following and check the selected
-   workspace in Dashboard. If credentials expire, run render login again.
+1. Publish this baseline on main. Complete the [workspace check](#workspace-check).
+   If credentials expire, run `render login` and repeat the check.
    Verify the four resource names for each plan.
    ```sh
-   render workspaces -o json
-   render blueprints validate render.yaml -o json
-   render blueprints validate render.production.yaml -o json
+   render blueprints validate render.yaml --workspace tea-dbk49gs9v7es73blmdfg -o json
+   render blueprints validate render.production.yaml --workspace tea-dbk49gs9v7es73blmdfg -o json
    ```
 2. In Dashboard create project Shortcode with staging and production
    environments. New → Blueprint → connect swinton/shortcode, branch main,
