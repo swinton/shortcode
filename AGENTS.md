@@ -1,4 +1,6 @@
 Read the [application release thesis](THESIS.md) before planning experiments.
+Follow the [research methodology](docs/methodology.md) for issue labels,
+evidence standards and platform opportunity briefs.
 Use the [experiment template](docs/experiments/template.md) for each run.
 Keep local and hosted evidence distinct. Link [findings](docs/findings.md)
 to the records that support them.
