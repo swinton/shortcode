@@ -10,6 +10,8 @@ databases:
 services:
   - type: web
     name: shortcode
+    domains:
+      - shortcode.lobot.dev
     region: oregon
     runtime: node
     plan: 0.5c-512mb
