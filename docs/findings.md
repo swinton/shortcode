@@ -2,7 +2,7 @@
 
 The [application release thesis](../THESIS.md) asks whether humans and
 agents can repeatedly release a stateful application without interruption.
-Initial provisioning evidence covers staging only.
+The records below distinguish initial provisioning from changes to a live service.
 
 ## Local baseline
 
@@ -37,11 +37,19 @@ also exposed listing, retrieval, updates, disconnection and sync history.
 We found no published operation to create a Blueprint from a repository
 or approve its first sync in those interfaces.
 
-Render's [setup guide](https://render.com/docs/infrastructure-as-code)
-directs the operator to review changes and deploy in the Dashboard.
-[Experiment 001](https://github.com/swinton/shortcode/issues/12) includes
-that handoff. Its effect on operator time and agent independence remains
-unmeasured. See [opportunity 002](opportunities/002-programmatic-blueprint-lifecycle.md).
+**Correction after [Experiment 002](experiments/2026-12-19-production-domain.md).**
+We overlooked the early-access command group in the same CLI installation.
+`render ea blueprints --help` listed create, plan, approve and update.
+The operator successfully planned and approved a sync on an existing
+production Blueprint. We verified its terminal status through the API.
+This corrects our CLI assessment. First-time creation and equivalent
+SDK operations remain untested.
+
+The domain change took effect without a new web, worker or cron deploy.
+The Blueprint and service revisions therefore differed by design.
+Check sync history for configuration and live deploys for running code.
+[Opportunity 002](opportunities/002-programmatic-blueprint-lifecycle.md)
+now focuses on discovery and approval of the intended plan.
 
 ## Render sync and service status
 
