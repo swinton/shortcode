@@ -6,15 +6,26 @@ No paid provisioning, preview, cleanup or hosted behavior verified.
 
 ## Workspace check
 
-Use `tea-dbk49gs9v7es73blmdfg` for Shortcode. Before **each Render
-change**, including syncs, deploys, rollbacks and cleanup, run:
+Configure [direnv](https://direnv.net/) with its shell hook. From the repo
+root, run `cp -n .envrc.example .envrc` and set `SHORTCODE_RENDER_WORKSPACE_ID`
+in `.envrc` to the workspace ID confirmed by the operator. Never infer it
+from the CLI's current selection. Review the file before running
+`direnv allow .` because direnv executes its contents. Git ignores `.envrc`.
+Keep the committed example empty and omit IDs from public output.
+
+Before **each Render change**, including syncs, deploys, rollbacks and
+cleanup, run this check with jq installed. In a shell without the hook,
+run `direnv exec . bash` first so the whole pipeline sees the variable.
 
 ```sh
-render workspace current -o json
-render services --include-previews -o json
+render workspace current -o json |
+  jq -e 'env.SHORTCODE_RENDER_WORKSPACE_ID as $expected |
+    ($expected != null and $expected != "" and .id == $expected)'
 ```
 
-Require the first result's `id` to equal `tea-dbk49gs9v7es73blmdfg`.
+Proceed only if the check prints `true` and exits successfully. Stop on
+missing configuration or any error. Inspect the inventory privately with
+`render services --include-previews -o json`.
 Match existing target IDs against the workspace inventory and verify
 the Shortcode project and environment. For new resources, check the
 destination and proposed names. In Dashboard, independently confirm the
@@ -22,7 +33,8 @@ selected workspace ID and target before applying changes. Stop on a
 mismatch, failed lookup or uncertain ownership. Never rely on a name alone.
 
 To deliberately select the intended workspace, run
-`render workspace set tea-dbk49gs9v7es73blmdfg`, then repeat both checks.
+`render workspace set "${SHORTCODE_RENDER_WORKSPACE_ID:?Set the expected workspace ID}"`,
+then repeat the check and inspect the inventory.
 For an isolated CLI session, optionally set
 `export RENDER_CLI_CONFIG_DIR="$HOME/.render-shortcode"` before login
 and selection. This [separates saved CLI state](https://render.com/docs/cli-reference)
@@ -69,8 +81,8 @@ creation, pause for review. Do not recreate a service to try another name.
    If credentials expire, run `render login` and repeat the check.
    Verify the four resource names for each plan.
    ```sh
-   render blueprints validate render.yaml --workspace tea-dbk49gs9v7es73blmdfg -o json
-   render blueprints validate render.production.yaml --workspace tea-dbk49gs9v7es73blmdfg -o json
+   render blueprints validate render.yaml --workspace "${SHORTCODE_RENDER_WORKSPACE_ID:?}" -o json
+   render blueprints validate render.production.yaml --workspace "${SHORTCODE_RENDER_WORKSPACE_ID:?}" -o json
    ```
 2. In Dashboard create project Shortcode with staging and production
    environments. New → Blueprint → connect swinton/shortcode, branch main,

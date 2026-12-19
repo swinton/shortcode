@@ -1,0 +1,2 @@
+# Set the intended Render workspace ID locally before running direnv allow.
+export SHORTCODE_RENDER_WORKSPACE_ID=""
