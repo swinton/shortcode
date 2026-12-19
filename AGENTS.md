@@ -42,6 +42,8 @@ serving requests throughout each experiment.
   request may have committed. Stop writes and reconcile counts and request
   logs before deciding whether another allocation is safe.
 - Follow the [research methodology](docs/methodology.md).
+  Use the [fast lane](docs/research/fast-lane.md) for read-only assessments
+  and the [slow lane](docs/research/slow-lane.md) for approved experiments.
   Capture unexpected behavior before attempting workarounds. Use the
   [experiment template](docs/experiments/template.md) for each run, separate
   local from hosted evidence and link [findings](docs/findings.md) to records.

@@ -13,11 +13,26 @@ would change a release decision. For example, a faster promotion is worth
 testing alongside provenance. Can we show that production received the
 same artifact we validated in staging?
 
+## Breadth first, depth selectively
+
+**The fast lane establishes where to look. The slow lane establishes what
+to believe.** Use the [application roadmap](https://github.com/swinton/shortcode/issues/23)
+for realistic changes and the [infrastructure roadmap](https://github.com/swinton/shortcode/issues/37)
+for capabilities to investigate.
+
+1. [Fast lane](research/fast-lane.md) — calibrate on #38 before the
+   [parallel kickoff](research/fast-lane.md#interactive-codex-kickoff).
+   Compare preliminary assessments in the [scorecard](research/scorecard.md).
+2. [Slow lane](research/slow-lane.md) — select consequential uncertainties,
+   test them under controlled conditions and feed new questions back into
+   reconnaissance. A rating alone cannot establish an experimental result.
+
 ## Where to write things down
 
 | Question | Record |
 | --- | --- |
 | What do we believe about application releases across platforms? | [Thesis](../THESIS.md) |
+| What warrants a closer look? | [Assessment](research/assessment-template.md) |
 | What happened during a particular run? | [Experiment record](experiments/template.md) |
 | What does the evidence support, and where does it apply? | [Findings](findings.md) |
 | How could a platform improve the release experience? | [Opportunity brief](opportunities/README.md) |
