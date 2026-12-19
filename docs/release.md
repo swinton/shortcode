@@ -159,7 +159,8 @@ concurrency and verified recovery. No deployment occurred in this window.
 
 Local friction included absent Docker and PostgreSQL, sandbox restrictions
 on shared memory and loopback, and an initially expired Render token.
-Validation later succeeded. CLI v2.36.0 exposes Blueprint validation only.
+Validation later succeeded. Our initial CLI review missed the early-access
+commands later used in [Experiment 002](experiments/2026-12-19-production-domain.md).
 Paid provisioning was not approved during the drill. Preview creation,
 updates, cleanup, hosted isolation, selective release and rollback remain
 unverified. No claim of deployment continuity.
