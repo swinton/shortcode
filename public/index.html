@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortcode</title>
+<style>
+body{max-width:50rem;margin:6vh auto;padding:1rem;font:16px system-ui;color:#173341;background:#f5faf9}
+section{background:white;padding:1rem;margin:1rem 0;border-left:4px solid teal}
+button,input{padding:.6rem;border:1px solid teal;border-radius:.3rem}
+button{background:teal;color:white;cursor:pointer}
+output{font: bold 1.2rem monospace}
+pre{overflow:auto}
+</style>
+<h1>Shortcode</h1>
+<label>Lab token <input type="password" id="token" placeholder="If required"></label>
+<pre></pre>
+<main></main>
+<output aria-live="polite"></output>
+<script type="module">
+const main = document.querySelector('main')
+const output = document.querySelector('output')
+async function refresh() {
+  try {
+    const response = await fetch('/status')
+    if (!response.ok) throw Error()
+    const {environment,web,schema,observations,namespaces} = await response.json()
+    const lines = [environment+' · schema '+schema, 'web '+web]
+    for (const component of ['worker','cron']) {
+      const row = observations[component]
+      lines.push(component+' last seen '+(row ? row.observed_at+' · '+row.revision : 'never'))
+    }
+    document.querySelector('pre').textContent = lines.join('\n')
+    main.replaceChildren(...namespaces.map(n => {
+      const section = document.createElement('section')
+      section.textContent = n.name+' · '+n.available+'/'+n.high+' available · '+n.issued+' issued '
+      const button = document.createElement('button')
+      button.textContent = 'Allocate'
+      button.onclick = async () => {
+        button.disabled = true
+        try {
+          const headers = token.value ? {Authorization:'Bearer '+token.value} : {}
+          const response = await fetch('/namespaces/'+n.name+'/codes',{method:'POST',headers})
+          const result = await response.json()
+          output.textContent = result.code || result.error
+        } catch { output.textContent = 'Allocation outcome unknown' }
+        refresh()
+      }
+      section.append(button)
+      return section
+    }))
+  } catch { main.textContent = 'Status unavailable' }
+}
+refresh()
+setInterval(refresh,15000)
+</script>

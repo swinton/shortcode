@@ -1,0 +1,20 @@
+{
+  "name": "shortcode",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.13.0"
+  },
+  "scripts": {
+    "start": "node web.js",
+    "worker": "node worker.js",
+    "cron": "node cron.js",
+    "migrate": "node migrate.js",
+    "bootstrap": "node worker.js --bootstrap",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
