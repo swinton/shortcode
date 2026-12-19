@@ -44,6 +44,25 @@ usage and overages. Budget about 0.68 per preview day plus cron
 For opt-in set staging previews.generation to manual and put
 `[render preview]` in PR titles. Review trust before running PR code.
 
+## Web service names
+
+| Environment | Blueprint web service | Preferred hostname (unconfirmed) |
+| --- | --- | --- |
+| Staging | `shortcode-staging` | `shortcode-staging.onrender.com` |
+| Production | `shortcode` | `shortcode.onrender.com` |
+
+Render [incorporates the service name into the subdomain](https://render.com/docs/web-services).
+On Dec 19, 2026, validation returned resource names without assigned URLs.
+We found no documented pre-creation hostname lookup in the [public API](https://render.com/docs/api).
+Public HEAD requests to both preferred names and `shortcode-lab.onrender.com`
+returned 404 with `x-render-routing: no-server`. This neither confirms
+availability nor reserves a name.
+
+If the preferred production name is unavailable before creation, propose
+`shortcode-lab` for operator review. Confirm the choice before editing the
+Blueprint and repeat validation. If Render assigns an unexpected URL after
+creation, pause for review. Do not recreate a service to try another name.
+
 ## First sync
 
 1. Publish this baseline on main. Complete the [workspace check](#workspace-check).
@@ -62,7 +81,14 @@ For opt-in set staging previews.generation to manual and put
    Repeat after staging passes with shortcode-production,
    render.production.yaml and production. Separate syncs avoid previewing
    production and duplicate a small amount of configuration.
-3. Each service builds with npm ci using .node-version. Web runs
+3. For each stack, copy the assigned HTTPS origin from the web service in
+   Dashboard. Record it alongside workspace, environment, service ID and
+   revision in the [experiment record](experiments/template.md). Match
+   the origin to that service ID and verify `/healthz` and `/status` without
+   credentials. Require the expected environment and web SHA before sharing
+   links, setting `BASE_URL`, sending tokens or running probes. Never build
+   a target URL from the preferred names above.
+4. Each service builds with npm ci using .node-version. Web runs
    npm run migrate && npm run bootstrap before npm start. Worker runs
    npm run worker and retries initialization. Cron runs npm run cron
    every minute UTC with bounded retries (check next tick after startup
@@ -73,14 +99,14 @@ For opt-in set staging previews.generation to manual and put
    Empty DB allowlists disable external connections. Check /healthz,
    both pools at 500 available and zero issued on fresh DBs, then use
    [release gates](release.md). Check service Events and Logs in Dashboard.
-4. Check Auto-Deploy is Off for all persistent services including cron.
+5. Check Auto-Deploy is Off for all persistent services including cron.
    Inspect Blueprint Auto Sync separately. Disable production auto sync
    and manually review any infrastructure diff before sync. Keep staging
    YAML unchanged during release experiments. Config syncs can initiate
    builds independently of code deploys. Cron executions continue on
    schedule. Verify actual deployed revisions and preview updates with
    autoDeployTrigger off. Record any deviation and halt promotion.
-5. Only staging enables automatic previews. No service pins a branch.
+6. Only staging enables automatic previews. No service pins a branch.
    Check PR deployment links, new resource IDs, PR revision after a second
    push, fresh pools before traffic and scheduled refill. Merge/close
    should remove all four. Confirm in Dashboard and services list, inspect
