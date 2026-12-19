@@ -1,11 +1,19 @@
 # The Application Release Thesis
 
+## North Star
+
+> A human or agent can take an incremental change to a stateful, multi-service
+> application from proposal to validated production release in minutes,
+> safely, repeatedly and without service interruption.
+>
+> Every step is discoverable, observable, repeatable and recoverable.
+> Routine releases require no manual coordination.
+
 ## Hypothesis
 
-Humans and agents should be able to preview, validate and release an
-incremental change to a stateful, multi-service application quickly,
-safely and repeatedly, without interrupting service. The entire workflow
-should be equally accessible to both.
+We believe deployment platforms can make this workflow equally accessible
+to humans and agents while preserving application state as services change
+versions. We test that belief against the dimensions below.
 
 ## Assumptions
 
@@ -22,11 +30,9 @@ should be equally accessible to both.
 2. Preview the entire application in isolation.
 3. Validate the change.
 4. Merge to trunk.
-5. Release to staging.
-6. Promote the validated revision to production.
-7. Verify application continuity throughout the release.
-
-Every step should be discoverable, repeatable, observable and recoverable.
+5. Deploy a candidate build to staging and validate it.
+6. Promote that exact artifact to production in dependency order.
+7. Verify application continuity and data integrity throughout the release.
 
 ## Central distinction
 
@@ -48,13 +54,24 @@ codes while components change versions and the database evolves.
 
 ## Measures of success
 
-- How long does it take from proposing a change to validating it in production?
-- Does the application remain available and preserve data integrity throughout?
-- How often must a human intervene, and why?
-- How much custom orchestration code does the workflow require?
-- What evidence supports confidence in the outcome? What remains uncertain?
-- Can the operator recover from a partial failure, and how long does recovery take?
-- Which steps can an agent complete independently?
+These targets guide experiments. Each result needs evidence and a stated
+scope before we can draw conclusions about a platform.
+
+| Dimension | Aspirational outcome |
+| --- | --- |
+| Speed | Minutes from proposal to validated production release. Record merge-to-production time separately. |
+| Availability | Zero user-visible service interruption. |
+| Integrity | Zero violations of application invariants, including code uniqueness within a namespace. |
+| Provenance | Production runs the exact artifact validated in staging. |
+| Autonomy | Zero routine human interventions. |
+| Simplicity | Minimal custom orchestration code. |
+| Recoverability | Predictable recovery from partial failure. |
+| Confidence | Machine-readable evidence supports release decisions. |
+
+Report the observation window and any gaps. A probe can record zero
+failures during a run and still miss an interruption. To establish
+provenance, compare artifact identifiers or digests. Matching commit
+SHAs alone cannot establish that the same build was deployed.
 
 ## Methodology
 

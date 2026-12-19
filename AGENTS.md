@@ -1,6 +1,7 @@
 # Working on Shortcode
 
-Shortcode is a live, stateful application. Preserve its data and keep it
+Shortcode is the Application Release Lab. Use the [North Star](THESIS.md#north-star)
+to prioritize experiments. Preserve the live application's data and keep it
 serving requests throughout each experiment.
 
 ## Development
@@ -40,7 +41,7 @@ serving requests throughout each experiment.
 - Keep the five-second allocation timeout for release validation. A timed-out
   request may have committed. Stop writes and reconcile counts and request
   logs before deciding whether another allocation is safe.
-- Read the [thesis](THESIS.md) and follow the [research methodology](docs/methodology.md).
+- Follow the [research methodology](docs/methodology.md).
   Capture unexpected behavior before attempting workarounds. Use the
   [experiment template](docs/experiments/template.md) for each run, separate
   local from hosted evidence and link [findings](docs/findings.md) to records.

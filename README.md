@@ -1,16 +1,49 @@
 # Shortcode
 
-Shortcode issues opaque IDs that are unique within a namespace. We use it
-to test whether humans and agents can release a stateful, multi-service
-application repeatedly without interrupting users.
+*The Application Release Lab.*
 
-The [application release thesis](THESIS.md) explains what we're testing
-and how we'll measure success. Render is the first platform we're evaluating.
-Our [research methodology](docs/methodology.md) explains how we track work,
-record [experiments](docs/experiments/template.md) and connect
-[findings](docs/findings.md) to [platform opportunities](docs/opportunities/README.md).
+## North Star
+
+> A human or agent can take an incremental change to a stateful, multi-service
+> application from proposal to validated production release in minutes,
+> safely, repeatedly and without service interruption.
+>
+> Every step is discoverable, observable, repeatable and recoverable.
+> Routine releases require no manual coordination.
+
+## Purpose
+
+We study how well deployment platforms support this goal, starting with
+Render. Shortcode is our experimental instrument, a deliberately minimal
+reference application that lets us test the release experience across
+platforms.
+
+The [application release thesis](THESIS.md#north-star) defines the goal and
+[how we measure progress](THESIS.md#measures-of-success). Our
+[research methodology](docs/methodology.md) explains how we connect
+[experiments](docs/experiments/) to [findings](docs/findings.md) and
+[platform opportunities](docs/opportunities/README.md).
+
+## Desired release experience
+
+This is the workflow we're investigating. We have yet to verify it end to end.
+
+1. **Propose** — A human or agent authors a change.
+2. **Preview** — Provision an isolated copy of the entire application.
+3. **Validate** — Gather evidence that the change works.
+4. **Merge** — Integrate the change into trunk.
+5. **Release** — Deploy a candidate build to staging and validate it.
+6. **Promote** — Deploy that same artifact to production in dependency order.
+7. **Verify** — Check continuity and data integrity across the application throughout the release.
+
+Artifact reuse is a goal. Two deployments of the same Git commit can
+produce different builds.
 
 ## Architecture
+
+Shortcode issues opaque codes that are unique within a namespace. Each
+allocation gives us a way to check availability and data integrity while
+services change versions.
 
 ```mermaid
 flowchart TB
@@ -36,7 +69,7 @@ See [architecture diagrams](docs/architecture.md) for the allocation and
 refill sequence, database schema and Render environment boundaries.
 The [local test results](docs/release.md#local-evidence-2026-12-19) cover
 the application. [Render staging observations](docs/experiments/2026-12-19-render-staging.md)
-cover initial provisioning. Preview behavior remains unverified.
+cover initial provisioning and [PR preview creation](docs/experiments/2026-12-19-render-staging.md#pr-14-preview).
 
 ## Continuous integration
 
