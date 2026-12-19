@@ -18,11 +18,17 @@ A live web process establishes that it can serve requests. The Blueprint
 might still have a legitimate outstanding condition. Neither view told us
 which condition remained unsatisfied.
 
+Render also provisioned a full preview for [PR #14](https://github.com/swinton/shortcode/pull/14)
+while the original staging sync still reported `running`. All three preview
+processes reported the PR revision and the preview had its own database.
+The pending step did not block this preview. Whether another sync of
+staging itself could proceed remains unknown.
+
 ## Desired experience
 
 A human or agent inspecting a running sync can answer three questions.
-What is still pending? When was it last checked? Is it safe to wait,
-retry or escalate?
+What is still pending and when was it last checked? Which operations can
+proceed independently? Is it safe to wait, retry or escalate?
 
 ## Possible improvements
 

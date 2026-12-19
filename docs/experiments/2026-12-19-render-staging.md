@@ -28,10 +28,25 @@ gave no reason for the wait. The agent checked individual deployments,
 events and application state separately. A broad log query returned 503,
 but narrower queries succeeded. No one forced a resync during this check.
 
+## PR 14 preview
+
+At 20:18 UTC, [PR #14](https://github.com/swinton/shortcode/pull/14)
+changed eight Markdown files at [ade591a](https://github.com/swinton/shortcode/commit/ade591a).
+Render listed four distinct preview resources, including a separate
+PostgreSQL database. The preview passed its health check. Its status
+reported the PR revision for web, worker and cron, schema `002.sql`,
+and 500 available and zero issued in both pools. Staging remained on
+`9e60393` with 424 demo and two ticket codes issued.
+
+The original staging sync still reported `running` when rechecked after
+the preview was live. We made no preview allocations. These read-only
+checks did not test write isolation, cleanup or a second staging sync.
+See the [preview scope finding](../findings.md#preview-value-for-documentation-changes).
+
 ## Outcome
 
 - **Provisioning completion unresolved.** The sync was still running at the
-  last check, about 41 minutes after the web deploy finished. That is a
+  preview follow-up, at least 45 minutes after the web deploy finished. That is a
   lower bound on the observed delay. We did not measure a final sync time.
 - **Standard smoke gate failed.** The ticket probe exited 1. The separate
   demo run used a 15-second timeout and up to four requests per second.
