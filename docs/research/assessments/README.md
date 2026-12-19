@@ -6,4 +6,5 @@ and links it from the [scorecard](../scorecard.md). Link back to earlier
 assessments when revisiting a question. Keep empirical results in
 [experiment records](../../experiments/template.md).
 
-No assessments yet. The first planned pilot is [#38](https://github.com/swinton/shortcode/issues/38).
+- [#38 calibration pilot](2026-12-19-38.md) — dependency ordering for #25.
+  Awaiting operator review before the parallel survey.
