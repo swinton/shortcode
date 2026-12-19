@@ -6,8 +6,9 @@ application repeatedly without interrupting users.
 
 The [application release thesis](THESIS.md) explains what we're testing
 and how we'll measure success. Render is the first platform we're evaluating.
-See the [experiment template](docs/experiments/template.md) and
-[findings](docs/findings.md) for how we record and interpret evidence.
+Our [research methodology](docs/methodology.md) explains how we track work,
+record [experiments](docs/experiments/template.md) and connect
+[findings](docs/findings.md) to [platform opportunities](docs/opportunities/README.md).
 
 ## Architecture
 

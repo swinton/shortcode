@@ -6,7 +6,7 @@ Use UTC timestamps and omit secrets.
 ## Before the run
 
 - Question and predicted outcome
-- Change, PR, target SHA, platform and environment (local or hosted)
+- Related issues, change, PR, target SHA, platform and environment (local or hosted)
 - Starting revisions, workload, success criteria and stop conditions
 
 ## Observations
