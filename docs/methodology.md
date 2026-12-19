@@ -6,6 +6,13 @@ Shortcode is the application we change to study how humans and agents
 release software. A feature can make a useful experiment possible without
 being a research finding itself.
 
+Prioritize work and platform opportunities by how much they could advance
+the [North Star](../THESIS.md#north-star). Identify the
+[dimension](../THESIS.md#measures-of-success) at stake and what evidence
+would change a release decision. For example, a faster promotion is worth
+testing alongside provenance. Can we show that production received the
+same artifact we validated in staging?
+
 ## Where to write things down
 
 | Question | Record |
