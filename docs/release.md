@@ -142,7 +142,8 @@ deltas, JSONL path, errors, duplicates, timeouts, p50/p95/p99 and recovery.
 Require uninterrupted sampling across the window, zero observed failures
 or duplicates, explained counts and no prolonged component gaps. Mark
 gaps and unverified invariants inconclusive. Keep predictions separate
-from observations. No hosted experiments have been run yet.
+from observations. [Initial staging provisioning](experiments/2026-12-19-render-staging.md)
+is separate from this release drill.
 
 ### Local evidence, 2026-12-19
 

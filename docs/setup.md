@@ -2,7 +2,8 @@
 
 Both files passed Render CLI v2.36.0 validation (valid true, three services
 and one database each) and the published JSON schema on Dec 19, 2026.
-No paid provisioning, preview, cleanup or hosted behavior verified.
+See [initial staging results](experiments/2026-12-19-render-staging.md).
+Preview creation and cleanup remain unverified.
 
 ## Workspace check
 

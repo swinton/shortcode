@@ -35,7 +35,8 @@ If replenishment stops, allocations continue until the pool runs out.
 See [architecture diagrams](docs/architecture.md) for the allocation and
 refill sequence, database schema and Render environment boundaries.
 The [local test results](docs/release.md#local-evidence-2026-12-19) cover
-the application. Hosted deployment and preview behavior remain unverified.
+the application. [Render staging observations](docs/experiments/2026-12-19-render-staging.md)
+cover initial provisioning. Preview behavior remains unverified.
 
 ## Continuous integration
 

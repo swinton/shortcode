@@ -2,7 +2,7 @@
 
 The [application release thesis](../THESIS.md) asks whether humans and
 agents can repeatedly release a stateful application without interruption.
-No hosted release findings have been established yet.
+Initial provisioning evidence covers staging only.
 
 ## Local baseline
 
@@ -42,6 +42,39 @@ directs the operator to review changes and deploy in the Dashboard.
 [Experiment 001](https://github.com/swinton/shortcode/issues/12) includes
 that handoff. Its effect on operator time and agent independence remains
 unmeasured. See [opportunity 002](opportunities/002-programmatic-blueprint-lifecycle.md).
+
+## Render sync and service status
+
+In [Experiment 001 on Render staging](experiments/2026-12-19-render-staging.md),
+the initial sync still reported `running` after Render provisioned a
+full preview for PR #14. The Dashboard identified web service creation
+as the pending step. Independently, the application
+issued codes and replenished inventory. Sync status alone could not
+tell the operator whether the application was usable. Application checks
+alone could not confirm completion of all provisioning work.
+
+We have no evidence that the controller missed an event or stopped
+observing resources. The diagnostic gap is that we could not tell what
+the operation was waiting for. [Opportunity 003](opportunities/003-blueprint-sync-status.md)
+addresses that gap even if this proves to be an isolated anomaly.
+
+## Preview value for documentation changes
+
+[PR #14](experiments/2026-12-19-render-staging.md#pr-14-preview)
+changed only Markdown outside the deployed application. A four-resource
+preview gave us useful evidence about provisioning during a pending sync,
+but it could not validate the edited prose or links.
+
+**Hypothesis.** For similar PRs, reviewing the rendered Markdown and
+checking links could provide sufficient coverage while avoiding a full
+stack. We measured neither incremental cost nor review time.
+
+[Render’s preview controls](https://render.com/docs/preview-environments)
+(reviewed 2026-12-19) include `[skip preview]` in a PR title and build
+filters on each service. Our [staging Blueprint](../render.yaml) enables
+automatic previews without filters. Before changing that default, compare
+a docs-only PR with a mixed docs and application PR. Check that only the
+latter creates a preview and record any missed checks or manual steps.
 
 ## Recording findings
 
