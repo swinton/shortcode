@@ -2,6 +2,62 @@
 
 [Component overview](../README.md#architecture) · [Render setup](setup.md) · [Release runbook](release.md)
 
+## A warehouse of codes
+
+Think of each namespace as a warehouse with its own stock of unique codes.
+The web service can fulfill orders from stock while the worker is offline.
+That delay between a component failure and its impact on users makes
+Shortcode useful for testing the [application release thesis](../THESIS.md).
+
+| Component | Warehouse role | Responsibility |
+| --- | --- | --- |
+| Web/API | Order fulfillment | Atomically issues a code from stock. |
+| Cron | Inventory management | Checks stock levels and requests replenishment. |
+| Worker | Inventory replenishment | Generates unique codes to refill the pool. |
+| PostgreSQL | Inventory ledger | Tracks available and issued codes and pending requests. |
+| [External probe](../probe.js) | Independent inspector | Checks what clients experience throughout a release. |
+
+Pre-generating codes gives the worker meaningful asynchronous work and
+keeps it outside the HTTP request path. We chose this design for the
+experiment. Many applications can generate IDs on demand.
+
+Cron produces refill requests on a schedule. A long-running worker
+consumes them. Each deploys independently, so a new producer may have to
+work with an older consumer. Web, cron and worker coordinate through
+PostgreSQL without calling each other directly. A durable flag per
+namespace and a transactional refill make requests recoverable without
+a separate message broker.
+
+## Application availability
+
+These are expected effects of temporary outages. Hosted failure behavior
+and uninterrupted deployments remain unverified.
+
+| Unavailable component | Expected impact |
+| --- | --- |
+| Web/API | Clients cannot request codes if no healthy web instance serves traffic. |
+| Worker | Allocations draw down existing stock while normal asynchronous refills stop. |
+| Cron | New scheduled requests stop. The worker can still process pending requests. |
+| PostgreSQL | Allocation, replenishment and coordination all stop, even with stock remaining. |
+| External probe | The application keeps operating, but the gap in independent evidence remains. |
+
+**Illustrative capacity estimate.** With no refills and steady demand of
+one code per second, 100 available codes last about 100 seconds. The first
+allocation below the low-water mark leaves 99 codes, or about 99 seconds.
+At two allocations per second, those 99 codes last under 50 seconds.
+Recovery, the wait for the next scheduled check and the refill itself all
+consume time. Concurrent requests, failures or already pending work can
+change the outcome. These estimates give no guaranteed recovery window.
+
+The probe runs outside the deployed environment so it can track allocation
+errors, latency, observed duplicates and status while components change.
+Successful HTTP responses and distinct codes alone can hide a stalled
+refill process. At each [release gate](release.md#2-gates-for-each-environment),
+check capacity, worker progress, cron execution and schema compatibility
+across running revisions. A healthy web instance cannot establish
+application continuity. A recent heartbeat cannot rule out missed cron
+ticks.
+
 ## From allocation to refill
 
 A fresh `demo` pool has 500 codes. After 400 allocations, 100 remain and
@@ -38,7 +94,7 @@ sequenceDiagram
   A lost response can leave a code issued without the caller knowing it.
 - [Cron](../cron.js) sets one durable flag per namespace. Repeated checks
   cannot stack up duplicate requests. A pool can still empty between
-  checks. At two allocations per second, 99 codes last under 50 seconds.
+  checks.
 - [Worker](../worker.js) sleeps two seconds between idle polls. It locks
   one requested namespace, counts available rows and fills the gap using
   `crypto.randomInt`. Conflicts are skipped. After five unsuccessful
