@@ -1,11 +1,34 @@
 # Shortcode
 
-Express serves a dashboard and allocates opaque IDs from PostgreSQL. Each
-allocation locks one available row and stamps it issued. The namespace/code
-primary key covers both states. Every minute cron flags pools below 100.
-The worker polls every two seconds and fills requested pools to 500 using
-crypto.randomInt. Inserts and clearing the flag commit together. A crash
-leaves the request pending. Five collision rounds bound each attempt.
+Shortcode issues opaque IDs that are unique within a namespace. It serves
+as a small stateful application for testing multi-service releases on Render.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    Client["Browser or API client"] -->|HTTP| Web
+    Probe["External probe.js"] -->|HTTP| Web
+    subgraph Stack["One environment"]
+        Web["Express web service<br/>Dashboard and API"]
+        Cron["Cron job<br/>Every minute"]
+        Worker["Background worker<br/>Polls when idle"]
+        DB[("PostgreSQL")]
+        Web -->|Read status and issue codes| DB
+        Cron -->|Flag pools below 100| DB
+        Worker -->|Claim requests and refill to 500| DB
+    end
+```
+
+Only the web service handles client requests. It issues a code from a
+pre-generated pool in a single atomic update. PostgreSQL also holds the
+refill requests, so the worker can recover pending work after a restart.
+If replenishment stops, allocations continue until the pool runs out.
+
+See [architecture diagrams](docs/architecture.md) for the allocation and
+refill sequence, database schema and Render environment boundaries.
+The [local test results](docs/release.md#local-evidence-2026-12-19) cover
+the application. Hosted deployment and preview behavior remain unverified.
 
 ## Local lab
 
