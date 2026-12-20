@@ -18,6 +18,12 @@ which test unlocks more work, then by the safer, cheaper test. Record the
 trade-off. A weak rating alone does not imply high priority. The operator
 selects the next investigation. The rest can stay on the roadmap.
 
+This order prioritizes lab investigations, not platform investments.
+A candidate can have high standalone customer value without being the
+first experiment to run. Record distinct product hypotheses using the
+[customer opportunity lens](../methodology.md#research-priority-is-not-product-priority);
+do not infer customer demand from lab frequency.
+
 ## Investigate one question
 
 1. Link the assessment, capability issue and relevant application change.
