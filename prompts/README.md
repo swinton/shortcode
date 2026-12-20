@@ -55,5 +55,5 @@ to bypass review.
 | Prompt | Date | Status / output |
 | --- | --- | --- |
 | [001 — Fast-lane pilot](001-fast-lane-pilot.md) | 2026-12-19 | Executed; exact prompt preserved, [PR #63](https://github.com/swinton/shortcode/pull/63) |
-| [002 — Fast-lane survey](002-fast-lane-survey.md) | 2026-12-19 | Executed; proposed text preserved, [PR #64](https://github.com/swinton/shortcode/pull/64) |
+| [002 — Fast-lane survey](002-fast-lane-survey.md) | 2026-12-19 | Executed; exact prompt preserved, [PR #64](https://github.com/swinton/shortcode/pull/64) |
 | [003 — Customer opportunity synthesis](003-customer-opportunity-synthesis.md) | 2026-12-20 | Proposed; execution not yet confirmed |
