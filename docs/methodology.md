@@ -6,7 +6,7 @@ Shortcode is the application we change to study how humans and agents
 release software. A feature can make a useful experiment possible without
 being a research finding itself.
 
-Prioritize work and platform opportunities by how much they could advance
+Prioritize research by how much it could advance
 the [North Star](../THESIS.md#north-star). Identify the
 [dimension](../THESIS.md#measures-of-success) at stake and what evidence
 would change a release decision. For example, a faster promotion is worth
@@ -26,6 +26,65 @@ for capabilities to investigate.
 2. [Slow lane](research/slow-lane.md) — select consequential uncertainties,
    test them under controlled conditions and feed new questions back into
    reconnaissance. A rating alone cannot establish an experimental result.
+
+## Research priority is not product priority
+
+The lab exists to understand how deployment platforms can make their
+customers successful. Shortcode is an instrument, not the customer base.
+A scenario can be important to the lab without being common among
+customers, and a useful platform improvement can be worth shipping before
+the broader application-release vision is realised.
+
+Keep three questions distinct:
+
+1. **Capability:** Can the platform support the desired outcome simply,
+   safely and in an agent-operable way?
+2. **Research priority:** What should we investigate next to reduce
+   consequential uncertainty? Use the [slow-lane selection criteria](research/slow-lane.md#selection).
+3. **Product opportunity:** What customer problem could we solve, how
+   valuable might solving it be, and what evidence supports that judgment?
+
+When proposing a platform investment, consider these dimensions separately
+from the capability ratings and experiment order:
+
+| Dimension | Question |
+| --- | --- |
+| Reach | Which customer segments encounter this problem, and how broadly? |
+| Frequency | How often does it recur for those customers? |
+| Pain | What are the consequences in time, coordination, risk or blocked outcomes? |
+| Demand evidence | What customer feedback, observed behavior or other evidence supports the claim? |
+| Standalone value | Would a narrow improvement deliver meaningful value before the full release vision is realised? |
+| Strategic leverage | Does the improvement advance the North Star and provide a foundation for future capabilities? |
+
+Lab evidence can establish friction for a specified workload, demonstrate
+consequences and test potential solutions. It cannot establish population
+reach, customer frequency or willingness to adopt a solution on its own.
+Use independently sourced customer evidence where available; state the
+segment, scope, date and limitations. Customer conversations, support
+patterns, feature requests and usage data can help when appropriately
+authorised. This repository must not contain confidential customer or
+employer information. Use only evidence suitable for sharing here.
+
+Label unsupported demand claims as hypotheses, not findings. Unknown
+demand is neither evidence of low demand nor grounds for an unconditional
+shipping recommendation. Do not combine preliminary ratings into a
+numerical investment score. A product decision also needs expected effort,
+trade-offs and the relevant product team's judgment.
+
+For example, the first fast-lane survey ranked
+[#39 — Independent database migrations](https://github.com/swinton/shortcode/issues/39)
+fifth among its recommended experiments, behind provenance, promotion
+gates, artifact selection and partial failure recovery. That is a research
+sequence, not a ranking of customer value. Independent migrations may be
+a high-impact, standalone product improvement for teams evolving stateful
+applications, while also advancing the North Star. Reach, frequency,
+severity and demand remain hypotheses requiring customer evidence.
+An earlier product investment could be justified even if another
+experiment is cheaper or unlocks more lab investigations.
+
+Record these distinctions in [opportunity briefs](opportunities/template.md).
+Preserve the original research scorecard and its rationale; changes in
+product priority need not rewrite the historical experiment ranking.
 
 ## Where to write things down
 
