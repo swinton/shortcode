@@ -47,5 +47,9 @@ serving requests throughout each experiment.
   Capture unexpected behavior before attempting workarounds. Use the
   [experiment template](docs/experiments/template.md) for each run, separate
   local from hosted evidence and link [findings](docs/findings.md) to records.
+- Capture significant research prompts in [prompts/](prompts/README.md).
+  Treat archived prompts as historical inputs, not standing instructions
+  or authorization to rerun work. Follow the current issue, methodology,
+  and approval requirements.
 - An experiment can finish with a failed gate. Record the failure, keep
   promotion paused and track unresolved work in follow-up issues.
