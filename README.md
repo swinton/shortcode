@@ -24,6 +24,19 @@ The [application release thesis](THESIS.md#north-star) defines the goal and
 [experiments](docs/experiments/) to [findings](docs/findings.md) and
 [platform opportunities](docs/opportunities/README.md).
 
+## Research independence
+
+Shortcode is an independent research project exploring the application
+release experience across deployment platforms. Its findings and proposals
+reflect publicly available information, firsthand experimentation and
+explicitly identified hypotheses.
+
+The lab's opportunity assessments may inform product strategy, but they
+are not an official product strategy, investment roadmap or commitment
+of Render or any other platform provider. Confidential customer and
+employer information, internal priorities and stakeholder deliberations
+belong outside this repository.
+
 ## Desired release experience
 
 This is the workflow we're investigating. We have yet to verify it end to end.
