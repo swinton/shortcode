@@ -1,6 +1,6 @@
 # Research methodology
 
-**GitHub issues track work. Repository documents preserve knowledge.**
+**GitHub issues track work. Prompts delegate work. Repository documents preserve knowledge.**
 
 Shortcode is the application we change to study how humans and agents
 release software. A feature can make a useful experiment possible without
@@ -91,6 +91,8 @@ product priority need not rewrite the historical experiment ranking.
 | Question | Record |
 | --- | --- |
 | What do we believe about application releases across platforms? | [Thesis](../THESIS.md) |
+| What work needs doing, and how is completion verified? | [GitHub issues](https://github.com/swinton/shortcode/issues) |
+| How were agents instructed for a particular research run? | [Prompt history](../prompts/README.md) |
 | What warrants a closer look? | [Assessment](research/assessment-template.md) |
 | What happened during a particular run? | [Experiment record](experiments/template.md) |
 | What does the evidence support, and where does it apply? | [Findings](findings.md) |
@@ -118,6 +120,22 @@ For example, track multi-user support as an application change. If it
 introduces a migration worth testing during a release, link a separate
 experiment issue to the feature. Keep the experiment results in the repo
 so they remain discoverable after both issues close.
+
+## Delegating work to agents
+
+An issue specifies a durable outcome and verification criteria. A prompt
+selects one or more issues or research questions and gives the agent
+run-specific instructions: context, roles, scope, timebox, inputs,
+constraints and expected outputs. The methodology and AGENTS.md govern
+the work across runs; prompts should reference them rather than duplicate
+standing instructions.
+
+Preserve significant or reusable prompts in the [prompt history](../prompts/README.md).
+Record the exact supplied text, run metadata and resulting PR where known.
+Label drafts and reconstructions honestly. Prompt records are historical
+inputs, not evidence of results or approval to repeat a run. The operator
+must select a new run and approve consequential actions under the current
+rules.
 
 ## Evidence and traceability
 
